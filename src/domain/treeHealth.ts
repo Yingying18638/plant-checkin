@@ -37,7 +37,7 @@ export function firstCountedDay(data: AppData, tree: Tree): DayKey {
 }
 
 /** The latest day whose deadline has already passed at `now`. */
-function lastClosedDay(data: AppData, now: Date): DayKey {
+export function lastClosedDay(data: AppData, now: Date): DayKey {
   const today = toDayKey(now);
   const isTodayClosed = now >= deadlineEnd(data.deadlineChanges, today);
 
