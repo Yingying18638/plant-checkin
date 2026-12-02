@@ -103,6 +103,7 @@ button {
 }
 
 .home-scene {
+  position: relative;
   width: 100%;
   max-width: 320px;
   margin-top: 8px;
@@ -326,4 +327,122 @@ button {
 .page-placeholder {
   padding: 24px;
   color: var(--text-soft);
+}
+
+/* watering */
+
+.watering {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.water-drop {
+  position: absolute;
+  top: 0;
+  left: calc(38% + var(--drop-index) * 6%);
+  font-size: 18px;
+  opacity: 0;
+  animation: water-fall 0.9s ease-in calc(var(--drop-index) * 0.08s) forwards;
+}
+
+@keyframes water-fall {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(150px);
+    opacity: 0;
+  }
+}
+
+/* celebrations */
+
+.celebration-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(91, 58, 41, 0.35);
+  animation: fade-in 0.2s ease-out;
+}
+
+.celebration-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 340px;
+  padding: 28px 24px 22px;
+  border-radius: 28px;
+  background: linear-gradient(var(--bg-top), var(--bg-bottom));
+  text-align: center;
+  animation: pop-in 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.celebration-tree {
+  width: 160px;
+  height: 170px;
+}
+
+.celebration-emoji {
+  margin: 0;
+  font-size: 48px;
+}
+
+.celebration-title {
+  margin: 8px 0 0;
+  font-size: 21px;
+}
+
+.celebration-text {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.text-button {
+  margin-top: 14px;
+  padding: 6px 12px;
+  border: none;
+  background: none;
+  font-size: 14px;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.toast {
+  position: fixed;
+  top: calc(16px + env(safe-area-inset-top));
+  left: 50%;
+  z-index: 10;
+  padding: 12px 22px;
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 6px 20px rgba(91, 58, 41, 0.18);
+  font-weight: 700;
+  transform: translateX(-50%);
+  animation: pop-in 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
 }

@@ -42,7 +42,7 @@ export function HomeLayout({ greeting, dateLabel, title, warning, scene, statusL
       >
         {button.label}
       </button>
-      {button.note && <p className="home-note">{button.note}</p>}
+      <p className="home-note">{button.note ?? ' '}</p>
     </div>
   );
 }

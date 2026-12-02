@@ -40,14 +40,24 @@ export function longestStreak(data: AppData): number {
   return longest;
 }
 
-function getTreeEndDay(tree: Tree, data: AppData, now: Date): DayKey {
-  const endedAt = tree.diedAt ?? tree.harvestedAt;
+/**
+ * `diedAt` is the exclusive end of the fatal day's deadline, so with a 23:59
+ * deadline it falls at 00:00 the next day; the instant before it is still the fatal day.
+ */
+function getDeathDay(diedAt: string): DayKey {
+  return toDayKey(new Date(parseISO(diedAt).getTime() - 1));
+}
 
-  return endedAt ? toDayKey(parseISO(endedAt)) : lastClosedDay(data, now);
+function getTreeEndDay(tree: Tree, data: AppData, now: Date): DayKey {
+  if (tree.diedAt) {
+    return getDeathDay(tree.diedAt);
+  }
+
+  return tree.harvestedAt ? toDayKey(parseISO(tree.harvestedAt)) : lastClosedDay(data, now);
 }
 
 export function dayStatus(data: AppData, day: DayKey, now: Date): DayStatus {
-  const isDeathDay = data.trees.some((tree) => tree.diedAt && toDayKey(parseISO(tree.diedAt)) === day);
+  const isDeathDay = data.trees.some((tree) => tree.diedAt && getDeathDay(tree.diedAt) === day);
 
   if (isDeathDay) {
     return 'died';

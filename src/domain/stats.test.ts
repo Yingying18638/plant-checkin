@@ -40,6 +40,14 @@ describe('dayStatus', () => {
     expect(dayStatus(gapped, '2026-11-30', now)).toBe('none');
   });
 
+  it('marks the fifth missed day as the death day even with a 23:59 deadline', () => {
+    const later = local('2026-12-11 12:00:00');
+    const dead = settleTrees(makeData({ deadline: '23:59' }), later);
+
+    expect(dayStatus(dead, '2026-12-05', later)).toBe('died');
+    expect(dayStatus(dead, '2026-12-06', later)).toBe('none');
+  });
+
   it('marks the death day and leaves the days until replanting blank', () => {
     const later = local('2026-12-11 12:00:00');
     const dead = settleTrees(makeData(), later);
