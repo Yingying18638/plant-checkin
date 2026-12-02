@@ -107,6 +107,11 @@ export function Gallery() {
             <TreeSvg stage="blossom" health={health} isPot={false} />
           </Card>
         ))}
+        {HEALTH_ITEMS.map(({ health, label }) => (
+          <Card key={`fruit-${health}`} caption={`結果．${label}`}>
+            <TreeSvg stage="fruit" health={health} isPot={false} />
+          </Card>
+        ))}
       </Section>
 
       <Section title="3．窗台場景" note="窗台裝飾：第 3 天串燈、第 7 天一疊書、第 14 天小花瓶；解鎖後一直留著。">

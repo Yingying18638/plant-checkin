@@ -47,6 +47,28 @@ const FALLEN_LEAF_COUNT_MAP: Record<Health, number> = {
   dead: 5,
 };
 
+const FLOWER_COLOR_MAP: Record<Health, { petal: string; center: string }> = {
+  healthy: { petal: '#ffd1dc', center: '#fff3a8' },
+  wilting: { petal: '#ebdcc6', center: '#d6c58e' },
+  severe: { petal: '#cfb18c', center: '#b39760' },
+  dead: { petal: '#c2a684', center: '#a88c5c' },
+};
+
+const APPLE_COLOR_MAP: Record<Health, { skin: string; shine: number }> = {
+  healthy: { skin: '#e0483e', shine: 0.6 },
+  wilting: { skin: '#c4644c', shine: 0.3 },
+  severe: { skin: '#9c6c4a', shine: 0.15 },
+  dead: { skin: '#8e6648', shine: 0.1 },
+};
+
+/** Share of flowers or apples still on the branch; the rest have dropped. */
+const BLOOM_KEEP_RATIO_MAP: Record<Health, number> = {
+  healthy: 1,
+  wilting: 0.7,
+  severe: 0.4,
+  dead: 0.4,
+};
+
 const SMALL_TREE_SCALE = 0.45;
 
 const POT_STAGE_MAP: Record<StageId, boolean> = {
@@ -215,12 +237,15 @@ function Canopy({ circles, health }: { circles: [x: number, y: number, r: number
 }
 
 function Flowers({ points, health }: { points: Point[]; health: Health }) {
+  const { petal, center } = FLOWER_COLOR_MAP[health];
+  const keptPoints = points.slice(0, Math.ceil(points.length * BLOOM_KEEP_RATIO_MAP[health]));
+
   return (
     <g transform={`translate(0 ${CANOPY_SAG_MAP[health]})`}>
-      {points.map(([x, y], index) => (
+      {keptPoints.map(([x, y], index) => (
         <g key={index} transform={`translate(${x} ${y})`}>
-          <circle r="4.6" fill="var(--blossom)" />
-          <circle r="1.8" fill="#fff3a8" />
+          <circle r="4.6" fill={petal} />
+          <circle r="1.8" fill={center} />
         </g>
       ))}
     </g>
@@ -228,13 +253,16 @@ function Flowers({ points, health }: { points: Point[]; health: Health }) {
 }
 
 function Apples({ points, health }: { points: Point[]; health: Health }) {
+  const { skin, shine } = APPLE_COLOR_MAP[health];
+  const keptPoints = points.slice(0, Math.ceil(points.length * BLOOM_KEEP_RATIO_MAP[health]));
+
   return (
     <g transform={`translate(0 ${CANOPY_SAG_MAP[health]})`}>
-      {points.map(([x, y], index) => (
+      {keptPoints.map(([x, y], index) => (
         <g key={index} transform={`translate(${x} ${y})`}>
           <path d="M0 -5 Q1 -8 3 -9" stroke="var(--trunk)" strokeWidth="1.4" fill="none" />
-          <circle r="5.5" fill="var(--apple)" />
-          <circle cx="-1.8" cy="-1.8" r="1.4" fill="#fff" opacity="0.6" />
+          <circle r="5.5" fill={skin} />
+          <circle cx="-1.8" cy="-1.8" r="1.4" fill="#fff" opacity={shine} />
         </g>
       ))}
     </g>
