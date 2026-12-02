@@ -11,7 +11,7 @@ const IOS_USER_AGENT_PATTERN = /iPhone|iPad|iPod/;
 
 /** iPadOS reports itself as a Mac; the touch screen gives it away. */
 function isIos(env: DeviceEnv): boolean {
-  const isIpadAsMac = env.platform === 'MacIntel' && env.maxTouchPoints > 1;
+  const isIpadAsMac = env.userAgent.includes('Macintosh') && env.platform === 'MacIntel' && env.maxTouchPoints > 1;
 
   return IOS_USER_AGENT_PATTERN.test(env.userAgent) || isIpadAsMac;
 }

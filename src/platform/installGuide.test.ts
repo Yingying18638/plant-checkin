@@ -27,6 +27,16 @@ describe('needsInstallGuide', () => {
     expect(needsInstallGuide({ ...ipad, maxTouchPoints: 0 })).toBe(false);
   });
 
+  it('only reads a touch Mac as an iPad when the user agent says Macintosh', () => {
+    const androidOnMacHost = {
+      ...iphoneSafari,
+      userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8)',
+      platform: 'MacIntel',
+    };
+
+    expect(needsInstallGuide(androidOnMacHost)).toBe(false);
+  });
+
   it('skips the guide on Android', () => {
     expect(
       needsInstallGuide({ ...iphoneSafari, userAgent: 'Mozilla/5.0 (Linux; Android 15)', platform: 'Linux armv8l' }),
