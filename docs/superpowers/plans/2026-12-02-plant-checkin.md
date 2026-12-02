@@ -179,7 +179,7 @@ export type DecorationId = 'stringLights' | 'books' | 'vase' | 'swing' | 'birdho
 - **樹的 9 個階段**要一眼分得出來：種子（土裡一點小芽尖）→ 發芽（兩片子葉）→ 小苗 → 樹苗（細樹幹、幾片葉）→ 小樹 → 長大（茂密樹冠）→ 開花（粉白小花）→ 結果（紅蘋果）→ 採果（蘋果最多、旁邊一個裝滿蘋果的籃子）。前 4 個階段在陶盆裡，後 5 個種在地上。
 - **枯萎**：wilting 葉子偏黃、微微下垂；severe 更黃、更垂、掉幾片葉子。dead 不畫樹，由 `DeadPanel` 取代場景。
 - **窗台場景**：窗戶、陽光、木頭窗台、陶盆；裝飾 `stringLights`（窗上的串燈）、`books`（窗台上一疊書）、`vase`（小花瓶）有解鎖才畫。
-- **院子場景**：天空、圍籬、草地；目前這棵在正中間最大；`harvestedCount` 棵已採果的樹在後排縮小排開（超過 5 棵時往兩側延伸，Task 12 的院子分頁再做捲動）；裝飾 `swing`、`birdhouse`、`picnicMat`、`yardLights` 有解鎖才畫。
+- **院子場景**：天空、遠方小山丘、草地（不畫圍籬）；樹幹底部有根、插進一小堆土裡，不能像放在草地上；目前這棵在正中間最大；`harvestedCount` 棵已採果的樹在後排縮小排開（超過 5 棵時往兩側延伸，Task 12 的院子分頁再做捲動）；裝飾 `swing`、`birdhouse`、`picnicMat`、`yardLights` 有解鎖才畫。
 - **HomeLayout**：版面照 spec 5.2；`button.variant` 是 `primary` 用主色和實色陰影，`done` 用淡主色、打勾，`muted` 用灰色；`note` 顯示在按鈕下方；`warning` 顯示在最上方的一條淡黃提醒。
 - **DeadPanel**：灰褐色調的空盆、枯枝、落葉，文字「{treeName} 枯萎了…」。
 - **TabBar**：🏠 首頁、🌳 院子、📅 月曆、⚙️ 設定，作用中的分頁用主色。

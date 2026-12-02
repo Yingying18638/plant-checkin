@@ -10,16 +10,16 @@ type YardSceneProps = {
 /** Back-row slots for harvested trees, outermost first; the yard page shows the rest. */
 const HARVEST_SLOT_X = [42, 218, 14, 246, 80, 180];
 
-const FENCE_POST_X = Array.from({ length: 15 }, (_, index) => index * 18 + 4);
+/** Points on the light string's curve, so the bulbs hang from it. */
+const LIGHT_BULB_POINTS: [x: number, y: number][] = [
+  [31, 139], [68, 146], [105, 149], [155, 149], [192, 146], [229, 139],
+];
 
-function Fence() {
+function Hills() {
   return (
     <g>
-      <rect x="0" y="142" width="260" height="6" fill="var(--wood-light)" />
-      <rect x="0" y="160" width="260" height="6" fill="var(--wood-light)" />
-      {FENCE_POST_X.map((x) => (
-        <path key={x} d={`M${x} 174 V138 L${x + 5} 132 L${x + 10} 138 V174 Z`} fill="#f3e2cc" stroke="var(--wood)" strokeWidth="1.2" />
-      ))}
+      <ellipse cx="50" cy="184" rx="112" ry="34" fill="var(--hill)" />
+      <ellipse cx="216" cy="188" rx="106" ry="30" fill="var(--hill)" />
     </g>
   );
 }
@@ -27,9 +27,14 @@ function Fence() {
 function YardLights() {
   return (
     <g>
-      <path d="M0 134 Q65 150 130 134 Q195 150 260 134" fill="none" stroke="#8a6a50" strokeWidth="1.2" />
-      {[22, 65, 108, 152, 195, 238].map((x, index) => (
-        <circle key={x} cx={x} cy={index % 3 === 1 ? 142 : 139} r="3.5" fill={index % 2 ? '#ff9f7a' : '#ffd166'} />
+      <rect x="4" y="128" width="4" height="74" rx="2" fill="var(--wood)" />
+      <rect x="252" y="128" width="4" height="74" rx="2" fill="var(--wood)" />
+      <path d="M6 132 Q130 168 254 132" fill="none" stroke="#8a6a50" strokeWidth="1.2" />
+      {LIGHT_BULB_POINTS.map(([x, y], index) => (
+        <g key={x}>
+          <circle cx={x} cy={y + 4} r="7" fill={index % 2 ? '#ff9f7a' : '#ffd166'} opacity="0.25" />
+          <circle cx={x} cy={y + 4} r="3.5" fill={index % 2 ? '#ff9f7a' : '#ffd166'} />
+        </g>
       ))}
     </g>
   );
@@ -75,9 +80,9 @@ export function YardScene({ current, harvestedCount, decorations }: YardScenePro
       <circle cx="218" cy="38" r="17" fill="var(--sun)" />
       <ellipse cx="58" cy="40" rx="22" ry="9" fill="#fff" opacity="0.85" />
       <ellipse cx="74" cy="34" rx="15" ry="9" fill="#fff" opacity="0.85" />
-      <Fence />
-      {decorations.includes('yardLights') && <YardLights />}
+      <Hills />
       <ellipse cx="130" cy="232" rx="160" ry="64" fill="var(--grass)" />
+      {decorations.includes('yardLights') && <YardLights />}
       <ellipse cx="130" cy="214" rx="48" ry="10" fill="var(--grass-shade)" />
       {harvestedSlots.map((x) => (
         <g key={x} transform={`translate(${x} 186)`}>

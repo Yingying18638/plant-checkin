@@ -42,7 +42,7 @@ const REPLANT_BUTTON: ButtonView = { label: '重新種一顆種子', disabled: f
 function TreeSvg({ stage, health, isPot }: { stage: StageId; health: Health; isPot: boolean }) {
   return (
     <svg viewBox={isPot ? '-50 -140 100 150' : '-80 -180 160 190'} className="gallery-tree">
-      <ellipse cx="0" cy="2" rx={isPot ? 34 : 60} ry="5" fill="#ecd3b8" />
+      <ellipse cx="0" cy={isPot ? 2 : 4} rx={isPot ? 34 : 62} ry={isPot ? 5 : 9} fill={isPot ? '#ecd3b8' : 'var(--grass)'} />
       <AppleTree stage={stage} health={health} size={isPot ? 'pot' : 'yard'} />
     </svg>
   );
@@ -118,7 +118,7 @@ export function Gallery() {
         </Card>
       </Section>
 
-      <Section title="4．院子場景" note="院子裝飾：第 30 天鞦韆、第 40 天鳥屋、採第 1 棵後野餐墊、採第 3 棵後圍籬串燈。">
+      <Section title="4．院子場景" note="院子裝飾：第 30 天鞦韆、第 40 天鳥屋、採第 1 棵後野餐墊、採第 3 棵後院子串燈。">
         <Card caption="第 1 棵剛移植（小樹）">
           <YardScene current={{ stage: 'young', health: 'healthy' }} harvestedCount={0} decorations={ALL_WINDOWSILL_DECORATIONS} />
         </Card>

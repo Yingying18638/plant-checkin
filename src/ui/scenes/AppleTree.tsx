@@ -254,10 +254,33 @@ function AppleBasket() {
   );
 }
 
+/** Drawn over the trunk's base so the tree reads as planted, not standing on the grass. */
+function SoilMound({ width }: { width: number }) {
+  const halfWidth = width / 2;
+
+  return (
+    <g>
+      <ellipse cx="0" cy="4" rx={halfWidth} ry={halfWidth * 0.16} fill="var(--soil)" />
+      <path d={`M${-halfWidth * 0.72} 4 Q0 ${-halfWidth * 0.32} ${halfWidth * 0.72} 4 Z`} fill="var(--soil-mound)" />
+      <circle cx={-halfWidth * 0.3} cy="2" r="1.3" fill="var(--soil)" />
+      <circle cx={halfWidth * 0.36} cy="1" r="1.1" fill="var(--soil)" />
+      <path
+        d={`M${-halfWidth - 3} 5 l2 -7 l2 7 M${-halfWidth + 2} 5 l1.5 -5 l1.5 5 M${halfWidth - 5} 5 l1.5 -5 l1.5 5 M${halfWidth} 5 l2 -7 l2 7`}
+        stroke="var(--leaf-dark)"
+        strokeWidth="1.8"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </g>
+  );
+}
+
 function YoungTree({ health }: { health: Health }) {
   return (
     <g>
-      <path d="M-6 0 L-3.5 -70 L3.5 -70 L6 0 Z" fill="var(--trunk)" />
+      <path d="M-10 4 Q-6 0 -6 -8 L-3.5 -70 L3.5 -70 L6 -8 Q6 0 10 4 Z" fill="var(--trunk)" />
+      <SoilMound width={48} />
       <path d="M-1 -48 Q-12 -58 -18 -68" stroke="var(--trunk)" strokeWidth="3.5" fill="none" strokeLinecap="round" />
       <Canopy circles={[[0, -96, 32], [-26, -80, 24], [26, -80, 24], [-12, -110, 22], [14, -112, 22], [0, -70, 22]]} health={health} />
       <FallenLeaves health={health} />
@@ -268,7 +291,8 @@ function YoungTree({ health }: { health: Health }) {
 function GrownTree({ health, children }: { health: Health; children?: ReactNode }) {
   return (
     <g>
-      <path d="M-9 0 C-7 -40 -6 -70 -4 -92 L4 -92 C6 -70 7 -40 9 0 Z" fill="var(--trunk)" />
+      <path d="M-16 4 Q-9 0 -9 -10 C-7 -40 -6 -70 -4 -92 L4 -92 C6 -70 7 -40 9 -10 Q9 0 16 4 Z" fill="var(--trunk)" />
+      <SoilMound width={72} />
       <path d="M-3 -70 Q-18 -84 -30 -96" stroke="var(--trunk)" strokeWidth="5" fill="none" strokeLinecap="round" />
       <path d="M3 -64 Q20 -78 32 -92" stroke="var(--trunk)" strokeWidth="5" fill="none" strokeLinecap="round" />
       <Canopy
