@@ -1,0 +1,141 @@
+<style>
+  .phones { display:flex; gap:36px; flex-wrap:wrap; justify-content:center; margin-top:16px; }
+  .phone-wrap { display:flex; flex-direction:column; align-items:center; gap:10px; cursor:pointer; }
+  .phone-wrap.selected .phone { outline:4px solid #6b8cff; outline-offset:4px; }
+  .phone { width:280px; height:580px; border-radius:36px; overflow:hidden; position:relative;
+           box-shadow:0 10px 30px rgba(0,0,0,.15); font-family:"PingFang TC","Noto Sans TC",sans-serif;
+           background:linear-gradient(#fff4e3 0%, #fde8cf 100%); color:#5b3a29; }
+  .top { padding:22px 20px 0; }
+  .hello { font-size:13px; opacity:.75; }
+  .title { font-size:20px; font-weight:700; margin-top:2px; }
+  .scene { height:250px; display:flex; align-items:flex-end; justify-content:center; margin-top:6px; }
+  .info { text-align:center; font-size:13px; margin-top:8px; }
+  .info b { font-size:15px; }
+  .btn { margin:12px auto 0; width:200px; height:50px; border-radius:25px; border:none; font-size:16px; font-weight:700;
+         background:#e07a4f; color:#fff; box-shadow:0 4px 0 #b85a33; display:flex; align-items:center; justify-content:center; }
+  .stamp { text-align:center; font-size:12px; margin-top:7px; opacity:.7; }
+  .tabs { position:absolute; bottom:0; left:0; right:0; height:56px; background:#fffaf2; border-top:1px solid #f0dcc6;
+          display:flex; justify-content:space-around; align-items:center; font-size:11px; }
+  .tabs div { display:flex; flex-direction:column; align-items:center; gap:2px; opacity:.55; }
+  .tabs div.on { opacity:1; font-weight:700; color:#e07a4f; }
+  .tabs i { font-style:normal; font-size:18px; }
+  .label-name { font-weight:700; font-size:16px; }
+  .label-desc { font-size:13px; max-width:300px; text-align:center; opacity:.8; line-height:1.55; }
+</style>
+
+<h2>樹移到院子以後，首頁要怎麼呈現？</h2>
+<p class="subtitle">兩張都是「目前這棵蘋果樹已經移植到院子、正在開花」時的首頁，院子裡另有兩棵已經採過果的樹。底部分頁：首頁／院子／月曆／設定。</p>
+
+<div class="phones">
+
+  <!-- L1 -->
+  <div class="phone-wrap" data-choice="yard-scene" onclick="toggleSelect(this)">
+    <div class="phone">
+      <div class="top">
+        <div class="hello">早安 ☀️ 12 月 2 日 週三</div>
+        <div class="title">小蘋果 #3</div>
+      </div>
+      <div class="scene">
+        <svg width="260" height="250" viewBox="0 0 260 250">
+          <rect x="0" y="0" width="260" height="170" fill="#cfe8f7" rx="12"/>
+          <circle cx="215" cy="40" r="18" fill="#ffe08a"/>
+          <!-- fence -->
+          <g fill="#f3e2cc" stroke="#c99a74" stroke-width="1.5">
+            <rect x="6" y="132" width="10" height="40"/><rect x="24" y="132" width="10" height="40"/><rect x="42" y="132" width="10" height="40"/>
+            <rect x="208" y="132" width="10" height="40"/><rect x="226" y="132" width="10" height="40"/><rect x="244" y="132" width="10" height="40"/>
+          </g>
+          <ellipse cx="130" cy="215" rx="140" ry="50" fill="#a9d68f"/>
+          <!-- past trees (small, back) -->
+          <g transform="translate(40,118) scale(.55)">
+            <rect x="-6" y="40" width="12" height="40" fill="#9b6b47"/>
+            <circle cx="0" cy="20" r="34" fill="#6aa65a"/>
+            <circle cx="-12" cy="14" r="5" fill="#e0483e"/><circle cx="10" cy="28" r="5" fill="#e0483e"/><circle cx="14" cy="6" r="5" fill="#e0483e"/>
+          </g>
+          <g transform="translate(222,118) scale(.55)">
+            <rect x="-6" y="40" width="12" height="40" fill="#9b6b47"/>
+            <circle cx="0" cy="20" r="34" fill="#74b063"/>
+            <circle cx="-10" cy="22" r="5" fill="#e0483e"/><circle cx="12" cy="12" r="5" fill="#e0483e"/>
+          </g>
+          <!-- swing deco -->
+          <line x1="70" y1="150" x2="70" y2="190" stroke="#8a6a50" stroke-width="2"/>
+          <!-- current tree (big, center) -->
+          <rect x="122" y="130" width="16" height="70" rx="4" fill="#9b6b47"/>
+          <circle cx="130" cy="105" r="52" fill="#7cb46b"/>
+          <circle cx="100" cy="120" r="30" fill="#8fc47c"/><circle cx="160" cy="118" r="30" fill="#8fc47c"/>
+          <g fill="#ffd1dc"><circle cx="110" cy="85" r="6"/><circle cx="150" cy="90" r="6"/><circle cx="128" cy="70" r="6"/>
+            <circle cx="95" cy="115" r="6"/><circle cx="165" cy="120" r="6"/><circle cx="135" cy="112" r="6"/></g>
+          <g fill="#fff3a8"><circle cx="110" cy="85" r="2"/><circle cx="150" cy="90" r="2"/><circle cx="128" cy="70" r="2"/>
+            <circle cx="95" cy="115" r="2"/><circle cx="165" cy="120" r="2"/><circle cx="135" cy="112" r="2"/></g>
+        </svg>
+      </div>
+      <div class="info">第 <b>42</b> 天 · 開花期 🌸 · 連續 5 天</div>
+      <button class="btn">💧 澆水簽到</button>
+      <div class="stamp">今天 10:00 前要澆水</div>
+      <div class="tabs">
+        <div class="on"><i>🏠</i>首頁</div><div><i>🌳</i>院子</div><div><i>📅</i>月曆</div><div><i>⚙️</i>設定</div>
+      </div>
+    </div>
+    <div class="label-name">1 · 首頁直接換成院子</div>
+    <div class="label-desc">樹還在盆栽時，首頁是窗台；移植之後，首頁整個換成院子，目前這棵樹在正中間最大，採過果的樹在後面變小。畫面看得最清楚，但窗台那個溫馨室內感會不見。</div>
+  </div>
+
+  <!-- L2 -->
+  <div class="phone-wrap" data-choice="window-view" onclick="toggleSelect(this)">
+    <div class="phone">
+      <div class="top">
+        <div class="hello">早安 ☀️ 12 月 2 日 週三</div>
+        <div class="title">小蘋果 #3</div>
+      </div>
+      <div class="scene">
+        <svg width="260" height="250" viewBox="0 0 260 250">
+          <!-- room wall -->
+          <rect x="0" y="0" width="260" height="250" fill="#fde8cf"/>
+          <!-- window showing yard -->
+          <clipPath id="win"><rect x="20" y="10" width="220" height="180" rx="14"/></clipPath>
+          <g clip-path="url(#win)">
+            <rect x="20" y="10" width="220" height="180" fill="#cfe8f7"/>
+            <circle cx="205" cy="38" r="14" fill="#ffe08a"/>
+            <ellipse cx="130" cy="205" rx="140" ry="60" fill="#a9d68f"/>
+            <g transform="translate(52,128) scale(.45)">
+              <rect x="-6" y="40" width="12" height="40" fill="#9b6b47"/><circle cx="0" cy="20" r="34" fill="#6aa65a"/>
+              <circle cx="-12" cy="14" r="5" fill="#e0483e"/><circle cx="10" cy="28" r="5" fill="#e0483e"/>
+            </g>
+            <g transform="translate(206,128) scale(.45)">
+              <rect x="-6" y="40" width="12" height="40" fill="#9b6b47"/><circle cx="0" cy="20" r="34" fill="#74b063"/>
+              <circle cx="-10" cy="22" r="5" fill="#e0483e"/><circle cx="12" cy="12" r="5" fill="#e0483e"/>
+            </g>
+            <rect x="123" y="125" width="14" height="60" rx="4" fill="#9b6b47"/>
+            <circle cx="130" cy="100" r="44" fill="#7cb46b"/>
+            <circle cx="104" cy="114" r="25" fill="#8fc47c"/><circle cx="156" cy="112" r="25" fill="#8fc47c"/>
+            <g fill="#ffd1dc"><circle cx="112" cy="84" r="5"/><circle cx="148" cy="88" r="5"/><circle cx="129" cy="70" r="5"/>
+              <circle cx="100" cy="112" r="5"/><circle cx="160" cy="116" r="5"/><circle cx="134" cy="108" r="5"/></g>
+          </g>
+          <rect x="20" y="10" width="220" height="180" rx="14" fill="none" stroke="#c99a74" stroke-width="8"/>
+          <line x1="130" y1="10" x2="130" y2="190" stroke="#c99a74" stroke-width="6"/>
+          <!-- string lights -->
+          <path d="M24 22 Q130 52 236 22" fill="none" stroke="#8a6a50" stroke-width="1.5"/>
+          <circle cx="55" cy="33" r="4" fill="#ffd166"/><circle cx="92" cy="41" r="4" fill="#ff9f7a"/>
+          <circle cx="168" cy="41" r="4" fill="#ffd166"/><circle cx="205" cy="33" r="4" fill="#ff9f7a"/>
+          <!-- sill with empty pot waiting & watering can -->
+          <rect x="6" y="196" width="248" height="14" rx="5" fill="#c99a74"/>
+          <path d="M40 170 H66 L62 196 H44 Z" fill="#e07a4f" opacity=".55"/>
+          <rect x="38" y="166" width="30" height="7" rx="3" fill="#ec8f63" opacity=".55"/>
+          <g transform="translate(190,170)">
+            <rect x="0" y="6" width="30" height="20" rx="5" fill="#7fb7a4"/>
+            <path d="M30 12 L44 4" stroke="#7fb7a4" stroke-width="4" stroke-linecap="round"/>
+            <path d="M6 6 Q15 -6 24 6" fill="none" stroke="#7fb7a4" stroke-width="3"/>
+          </g>
+        </svg>
+      </div>
+      <div class="info">第 <b>42</b> 天 · 開花期 🌸 · 連續 5 天</div>
+      <button class="btn">💧 澆水簽到</button>
+      <div class="stamp">今天 10:00 前要澆水</div>
+      <div class="tabs">
+        <div class="on"><i>🏠</i>首頁</div><div><i>🌳</i>院子</div><div><i>📅</i>月曆</div><div><i>⚙️</i>設定</div>
+      </div>
+    </div>
+    <div class="label-name">2 · 一直待在窗邊，從窗戶看出去</div>
+    <div class="label-desc">首頁永遠是同一個溫暖的房間。移植之後，窗台上留著空盆和澆水壺，樹在窗外的院子裡長大。整個網站的氣氛一致，但樹在窗框裡會小一點；想看整個院子，就點「院子」分頁。</div>
+  </div>
+
+</div>
