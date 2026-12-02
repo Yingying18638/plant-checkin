@@ -20,10 +20,17 @@ function isIos(env: DeviceEnv): boolean {
  * iOS keeps the home-screen app's storage apart from Safari's, and may clear
  * Safari's after a week away, so iOS users start from the home screen.
  */
-export function needsInstallGuide(env: DeviceEnv): boolean {
-  const isStandalone = env.navigatorStandalone === true || env.displayModeStandalone;
+function isStandalone(env: DeviceEnv): boolean {
+  return env.navigatorStandalone === true || env.displayModeStandalone;
+}
 
-  return isIos(env) && !isStandalone;
+export function needsInstallGuide(env: DeviceEnv): boolean {
+  return isIos(env) && !isStandalone(env);
+}
+
+/** Elsewhere adding to the home screen is only a convenience, so it is a hint, not a gate. */
+export function needsInstallHint(env: DeviceEnv): boolean {
+  return !isIos(env) && !isStandalone(env);
 }
 
 export function readDeviceEnv(): DeviceEnv {
