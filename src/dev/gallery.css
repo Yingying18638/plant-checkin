@@ -1,0 +1,74 @@
+.gallery {
+  padding: 24px 20px 48px;
+  background: #f6efe6;
+  min-height: 100vh;
+}
+
+.gallery h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.gallery-section {
+  margin-top: 32px;
+}
+
+.gallery-section h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.gallery-note {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+.gallery-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.gallery-card {
+  margin: 0;
+  width: 220px;
+  padding: 12px;
+  border-radius: 18px;
+  background: linear-gradient(var(--bg-top), var(--bg-bottom));
+  text-align: center;
+}
+
+.gallery-card figcaption,
+.gallery-phone-wrap figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+.gallery-tree {
+  display: block;
+  width: 100%;
+  height: 170px;
+}
+
+.gallery-phone-wrap {
+  margin: 0;
+}
+
+.gallery-phone-wrap figcaption {
+  text-align: center;
+}
+
+.gallery-phone {
+  width: 375px;
+  height: 720px;
+  overflow: hidden;
+  border-radius: 36px;
+  box-shadow: 0 10px 30px rgba(91, 58, 41, 0.18);
+}
+
+.gallery-phone .app-shell {
+  height: 100%;
+}

@@ -171,7 +171,7 @@ export type DecorationId = 'stringLights' | 'books' | 'vase' | 'swing' | 'birdho
   - `YardScene({ current: { stage: StageId; health: Health } | null; harvestedCount: number; decorations: DecorationId[] })`
   - `export type ButtonView = { label: string; disabled: boolean; variant: 'primary' | 'done' | 'muted'; note?: string }`
   - `HomeLayout({ greeting: string; dateLabel: string; title: string; warning?: string; scene: ReactNode; statusLine: string; button: ButtonView; onButton(): void })`
-  - `DeadPanel({ treeName: string; onReplant(): void })`
+  - `DeadPanel({ treeName: string })`：只畫枯萎的盆栽和文字，「重新種一顆種子」由 `HomeLayout` 的主按鈕負責，避免兩顆按鈕
   - `export type Tab = 'home' | 'yard' | 'calendar' | 'settings'`；`TabBar({ active: Tab; onChange(tab: Tab): void })`
 
 規格：
@@ -181,7 +181,7 @@ export type DecorationId = 'stringLights' | 'books' | 'vase' | 'swing' | 'birdho
 - **窗台場景**：窗戶、陽光、木頭窗台、陶盆；裝飾 `stringLights`（窗上的串燈）、`books`（窗台上一疊書）、`vase`（小花瓶）有解鎖才畫。
 - **院子場景**：天空、圍籬、草地；目前這棵在正中間最大；`harvestedCount` 棵已採果的樹在後排縮小排開（超過 5 棵時往兩側延伸，Task 12 的院子分頁再做捲動）；裝飾 `swing`、`birdhouse`、`picnicMat`、`yardLights` 有解鎖才畫。
 - **HomeLayout**：版面照 spec 5.2；`button.variant` 是 `primary` 用主色和實色陰影，`done` 用淡主色、打勾，`muted` 用灰色；`note` 顯示在按鈕下方；`warning` 顯示在最上方的一條淡黃提醒。
-- **DeadPanel**：灰褐色調的空盆（或空地）、一片枯葉，文字「{treeName} 枯萎了…」，按鈕「重新種一顆種子」。
+- **DeadPanel**：灰褐色調的空盆、枯枝、落葉，文字「{treeName} 枯萎了…」。
 - **TabBar**：🏠 首頁、🌳 院子、📅 月曆、⚙️ 設定，作用中的分頁用主色。
 - **圖鑑頁**（`src/dev/Gallery.tsx`，只在 `npm run dev` 時能開）分區列出：
   1. 9 個階段的樹（healthy），各標上階段名稱

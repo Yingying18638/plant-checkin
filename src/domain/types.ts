@@ -1,6 +1,28 @@
 /** Local calendar day, formatted `yyyy-MM-dd`. */
 export type DayKey = string;
 
+export type StageId =
+  | 'seed'
+  | 'sprout'
+  | 'seedling'
+  | 'sapling'
+  | 'young'
+  | 'grown'
+  | 'blossom'
+  | 'fruit'
+  | 'harvest';
+
+export type Health = 'healthy' | 'wilting' | 'severe' | 'dead';
+
+export type DecorationId =
+  | 'stringLights'
+  | 'books'
+  | 'vase'
+  | 'swing'
+  | 'birdhouse'
+  | 'picnicMat'
+  | 'yardLights';
+
 export type DeadlineChange = {
   /** `HH:mm`, the last minute of the day that still counts as on time. */
   time: string;
