@@ -48,7 +48,7 @@ export function YardPage({ data, now }: YardPageProps) {
       {trees.length === 0 ? (
         <p className="page-empty">院子還空空的。小蘋果在窗台上長到第 21 天，就會移植過來。</p>
       ) : (
-        <div className="yard-strip">
+        <div className="yard-strip" data-tour="yard-strip">
           {trees.map((tree) => (
             <YardTreeCard key={tree.id} tree={tree} isSelected={tree.id === selectedId} onSelect={() => setSelectedId(tree.id)} />
           ))}

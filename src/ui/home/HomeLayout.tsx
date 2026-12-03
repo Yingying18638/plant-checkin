@@ -21,7 +21,7 @@ type HomeLayoutProps = {
 export function HomeLayout({ greeting, dateLabel, title, warning, scene, statusLine, button, onButton }: HomeLayoutProps) {
   return (
     <div className="home">
-      {warning && <p className="home-warning">🥀 {warning}</p>}
+      {warning && <p className="home-warning" data-tour="warning">🥀 {warning}</p>}
 
       <header className="home-header">
         <p className="home-greeting">
@@ -30,13 +30,14 @@ export function HomeLayout({ greeting, dateLabel, title, warning, scene, statusL
         <h1 className="home-title">{title}</h1>
       </header>
 
-      <div className="home-scene">{scene}</div>
+      <div className="home-scene" data-tour="scene">{scene}</div>
 
       <p className="home-status">{statusLine}</p>
 
       <button
         type="button"
         className={`check-button check-button--${button.variant}`}
+        data-tour="water-button"
         disabled={button.disabled}
         onClick={onButton}
       >

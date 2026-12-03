@@ -62,6 +62,7 @@ describe('updateStoredData', () => {
     const result = updateStoredData(repo, local('2026-12-01 09:00:00'), (data, now) => performCheckIn(data, now));
 
     expect(result.events).toEqual([]);
+    expect(result.applied).toBe(true);
     expect(result.load.status === 'ok' && result.load.data.checkIns).toHaveLength(1);
     expect(repo.load()).toEqual(result.load);
   });
@@ -74,6 +75,7 @@ describe('updateStoredData', () => {
     const second = updateStoredData(repo, now, (data, at) => performCheckIn(data, at));
 
     expect(second.events).toEqual([]);
+    expect(second.applied).toBe(false);
     expect(second.load.status === 'ok' && second.load.data.checkIns).toHaveLength(1);
   });
 

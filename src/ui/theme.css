@@ -889,3 +889,10 @@ button {
   width: 100%;
   margin-top: 20px;
 }
+
+/* welcome */
+
+.welcome-tree {
+  width: 150px;
+  height: 170px;
+}

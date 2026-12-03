@@ -14,7 +14,7 @@ const TAB_ITEMS: { tab: Tab; icon: string; label: string }[] = [
 
 export function TabBar({ active, onChange }: TabBarProps) {
   return (
-    <nav className="tab-bar">
+    <nav className="tab-bar" data-tour="tab-bar">
       {TAB_ITEMS.map(({ tab, icon, label }) => (
         <button
           key={tab}

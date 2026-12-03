@@ -62,7 +62,7 @@ export function CalendarPage({ data, now }: CalendarPageProps) {
         </button>
       </div>
 
-      <div className="calendar-grid">
+      <div className="calendar-grid" data-tour="calendar-grid">
         {WEEKDAY_HEADERS.map((weekday) => (
           <span key={weekday} className="calendar-weekday">
             {weekday}

@@ -3,7 +3,7 @@ import { settleTrees } from '../domain/treeHealth';
 import type { AppData } from '../domain/types';
 import type { AppDataRepo, LoadResult } from '../storage/repo';
 
-export type UpdateResult = { load: LoadResult; events: CheckInEvent[] };
+export type UpdateResult = { load: LoadResult; events: CheckInEvent[]; applied: boolean };
 
 type Update = (data: AppData, now: Date) => { data: AppData; events?: CheckInEvent[] };
 
@@ -42,7 +42,7 @@ export function updateStoredData(repo: AppDataRepo, now: Date, update: Update): 
   const load = loadSettled(repo, now);
 
   if (load.status !== 'ok') {
-    return { load, events: [] };
+    return { load, events: [], applied: false };
   }
 
   try {
@@ -50,8 +50,8 @@ export function updateStoredData(repo: AppDataRepo, now: Date, update: Update): 
 
     repo.save(data);
 
-    return { load: { status: 'ok', data }, events };
+    return { load: { status: 'ok', data }, events, applied: true };
   } catch {
-    return { load, events: [] };
+    return { load, events: [], applied: false };
   }
 }

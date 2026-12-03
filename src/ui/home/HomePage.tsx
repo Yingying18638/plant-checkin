@@ -5,7 +5,6 @@ import type { AppData, DecorationId } from '../../domain/types';
 import type { AppActions } from '../../state/useAppData';
 import { WindowsillScene } from '../scenes/WindowsillScene';
 import { YardScene } from '../scenes/YardScene';
-import { downloadBackup } from '../settings/downloadBackup';
 import { Celebration } from './Celebration';
 import { DeadPanel } from './DeadPanel';
 import { HomeLayout } from './HomeLayout';
@@ -16,6 +15,7 @@ type HomePageProps = {
   now: Date;
   lastEvents: CheckInEvent[];
   actions: AppActions;
+  onExportBackup(): void;
 };
 
 const WATERING_DURATION_MS = 1200;
@@ -39,7 +39,7 @@ function SceneView({ scene, decorations }: { scene: HomeScene; decorations: Deco
   }
 }
 
-export function HomePage({ data, now, lastEvents, actions }: HomePageProps) {
+export function HomePage({ data, now, lastEvents, actions, onExportBackup }: HomePageProps) {
   const view = homeView(data, now);
   const celebration = celebrationFor(lastEvents);
 
@@ -84,7 +84,7 @@ export function HomePage({ data, now, lastEvents, actions }: HomePageProps) {
       {celebration && (
         <Celebration
           celebration={celebration}
-          onExportBackup={() => downloadBackup(data, new Date())}
+          onExportBackup={onExportBackup}
           onClose={actions.clearEvents}
         />
       )}

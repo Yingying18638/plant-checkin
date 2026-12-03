@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { type CheckInEvent, performCheckIn, replant } from '../domain/checkIn';
 import { scheduleDeadlineChange } from '../domain/deadline';
@@ -12,6 +12,8 @@ import { loadSettled, setupStoredData, updateStoredData } from './storedData';
 
 const TICK_INTERVAL_MS = 30 * 1000;
 
+const SYSTEM_CLOCK = () => new Date();
+
 export type AppActions = {
   setup(deadline: string): void;
   checkIn(): void;
@@ -21,9 +23,30 @@ export type AppActions = {
   clearEvents(): void;
 };
 
-export function useAppData(repo: AppDataRepo, env: DeviceEnv) {
-  const [load, setLoad] = useState<LoadResult>(() => loadSettled(repo, new Date()));
-  const [now, setNow] = useState(() => new Date());
+/** What the app tells an observer such as the tutorial; only sent for actions that took effect. */
+export type AppEvent =
+  | { type: 'checkedIn'; events: CheckInEvent[] }
+  | { type: 'replanted' }
+  | { type: 'celebrationClosed' };
+
+type UseAppDataOptions = {
+  /** Defaults to the system clock; the tutorial passes a clock it can move forward. */
+  clock?: () => Date;
+  onEvent?(event: AppEvent): void;
+};
+
+export function useAppData(repo: AppDataRepo, env: DeviceEnv, { clock = SYSTEM_CLOCK, onEvent }: UseAppDataOptions = {}) {
+  const clockRef = useRef(clock);
+  const onEventRef = useRef(onEvent);
+
+  // keep the latest callbacks without re-subscribing every effect
+  useEffect(() => {
+    clockRef.current = clock;
+    onEventRef.current = onEvent;
+  });
+
+  const [load, setLoad] = useState<LoadResult>(() => loadSettled(repo, clock()));
+  const [now, setNow] = useState(() => clock());
   const [lastEvents, setLastEvents] = useState<CheckInEvent[]>([]);
 
   const installGuide = useMemo(() => needsInstallGuide(env), [env]);
@@ -31,7 +54,7 @@ export function useAppData(repo: AppDataRepo, env: DeviceEnv) {
   // keep the clock and data fresh, so the button flips at the deadline without a reload
   useEffect(() => {
     const handleRefresh = () => {
-      const current = new Date();
+      const current = clockRef.current();
 
       setNow(current);
       setLoad(loadSettled(repo, current));
@@ -50,7 +73,7 @@ export function useAppData(repo: AppDataRepo, env: DeviceEnv) {
   useEffect(() => {
     const handleStorage = (event: StorageEvent) => {
       if (event.key === STORAGE_KEY) {
-        setLoad(loadSettled(repo, new Date()));
+        setLoad(loadSettled(repo, clockRef.current()));
       }
     };
 
@@ -65,7 +88,7 @@ export function useAppData(repo: AppDataRepo, env: DeviceEnv) {
 
   const actions = useMemo<AppActions>(() => {
     const runUpdate = (update: Parameters<typeof updateStoredData>[2]) => {
-      const current = new Date();
+      const current = clockRef.current();
       const result = updateStoredData(repo, current, update);
 
       setNow(current);
@@ -76,16 +99,24 @@ export function useAppData(repo: AppDataRepo, env: DeviceEnv) {
 
     return {
       setup(deadline) {
-        const current = new Date();
+        const current = clockRef.current();
 
         setNow(current);
         setLoad(setupStoredData(repo, deadline, current));
       },
       checkIn() {
-        setLastEvents(runUpdate((data, at) => performCheckIn(data, at)).events);
+        const result = runUpdate((data, at) => performCheckIn(data, at));
+
+        setLastEvents(result.events);
+
+        if (result.applied) {
+          onEventRef.current?.({ type: 'checkedIn', events: result.events });
+        }
       },
       replant() {
-        runUpdate((data, at) => ({ data: replant(data, at) }));
+        if (runUpdate((data, at) => ({ data: replant(data, at) })).applied) {
+          onEventRef.current?.({ type: 'replanted' });
+        }
       },
       changeDeadline(time) {
         runUpdate((data: AppData, at) => ({
@@ -97,13 +128,14 @@ export function useAppData(repo: AppDataRepo, env: DeviceEnv) {
 
         if (parsed.ok) {
           repo.save(parsed.data);
-          setLoad(loadSettled(repo, new Date()));
+          setLoad(loadSettled(repo, clockRef.current()));
         }
 
         return parsed;
       },
       clearEvents() {
         setLastEvents([]);
+        onEventRef.current?.({ type: 'celebrationClosed' });
       },
     };
   }, [repo]);
