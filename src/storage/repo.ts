@@ -10,6 +10,15 @@ export interface AppDataRepo {
   save(data: AppData): void;
 }
 
+/** Text worth keeping when something has gone wrong: the raw value if it no longer parses. */
+export function recoverableText(load: LoadResult): string | null {
+  if (load.status === 'empty') {
+    return null;
+  }
+
+  return load.status === 'corrupt' ? load.raw : exportBackup(load.data);
+}
+
 /** Corrupt content is reported, never overwritten here: only an explicit save or import replaces it. */
 export function createLocalStorageRepo(storage: Storage): AppDataRepo {
   return {

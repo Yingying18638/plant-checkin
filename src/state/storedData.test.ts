@@ -2,14 +2,14 @@ import { describe, expect, it } from 'vitest';
 
 import { performCheckIn, replant } from '../domain/checkIn';
 import { currentTree } from '../domain/treeHealth';
+import { MemoryStorage } from '../storage/MemoryStorage';
 import { createLocalStorageRepo, STORAGE_KEY } from '../storage/repo';
-import { FakeStorage } from '../test/fakeStorage';
 import { makeData } from '../test/fixtures';
 import { local } from '../test/time';
 import { loadSettled, setupStoredData, updateStoredData } from './storedData';
 
 function setup(data = makeData()) {
-  const storage = new FakeStorage();
+  const storage = new MemoryStorage();
   const repo = createLocalStorageRepo(storage);
   repo.save(data);
 
@@ -36,7 +36,7 @@ describe('loadSettled', () => {
 
 describe('setupStoredData', () => {
   it('plants the first tree into empty storage', () => {
-    const repo = createLocalStorageRepo(new FakeStorage());
+    const repo = createLocalStorageRepo(new MemoryStorage());
     const load = setupStoredData(repo, '09:30', local('2026-12-01 20:00:00'));
 
     expect(load.status === 'ok' && load.data.deadlineChanges).toEqual([{ time: '09:30', effectiveFrom: '2026-12-01' }]);

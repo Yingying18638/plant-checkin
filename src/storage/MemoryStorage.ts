@@ -1,4 +1,5 @@
-export class FakeStorage implements Storage {
+/** A `Storage` kept in memory: tests use it, and demo mode uses it so it never touches real data. */
+export class MemoryStorage implements Storage {
   private readonly items = new Map<string, string>();
 
   get length(): number {

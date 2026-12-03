@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 
-import { needsInstallHint, readDeviceEnv } from './platform/installGuide';
+import { type DeviceEnv, needsInstallHint } from './platform/installGuide';
 import { useAppData } from './state/useAppData';
-import { createLocalStorageRepo } from './storage/repo';
+import type { AppDataRepo } from './storage/repo';
 import { CalendarPage } from './ui/calendar/CalendarPage';
 import { HomePage } from './ui/home/HomePage';
 import { CorruptData } from './ui/onboarding/CorruptData';
@@ -12,9 +12,12 @@ import { SettingsPage } from './ui/settings/SettingsPage';
 import { type Tab, TabBar } from './ui/TabBar';
 import { YardPage } from './ui/yard/YardPage';
 
-export function App() {
-  const repo = useMemo(() => createLocalStorageRepo(window.localStorage), []);
-  const env = useMemo(() => readDeviceEnv(), []);
+type AppProps = {
+  repo: AppDataRepo;
+  env: DeviceEnv;
+};
+
+export function App({ repo, env }: AppProps) {
   const showInstallHint = useMemo(() => needsInstallHint(env), [env]);
   const { screen, data, now, lastEvents, actions } = useAppData(repo, env);
 

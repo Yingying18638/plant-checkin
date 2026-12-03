@@ -12,9 +12,30 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>種蘋果</title>
+    <style>
+      /* Shown until the app's script runs; React replaces #root's content on first render. */
+      body { margin: 0; background: #fde8cf; }
+      .splash { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100dvh; gap: 14px;
+        background: linear-gradient(#fff4e3, #fde8cf); color: #5b3a29; font-family: 'PingFang TC', 'Noto Sans TC', sans-serif; }
+      .splash svg { width: 96px; height: 96px; animation: splash-bob 1.4s ease-in-out infinite; }
+      .splash p { margin: 0; font-size: 17px; font-weight: 700; }
+      @keyframes splash-bob { 50% { transform: translateY(-6px); } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="splash" role="status">
+        <svg viewBox="-60 -100 120 110" aria-hidden="true">
+          <path d="M-26 0 H26 L31 -46 H-31 Z" fill="#e07a4f" />
+          <rect x="-35" y="-56" width="70" height="12" rx="4" fill="#ec8f63" />
+          <ellipse cx="0" cy="-56" rx="29" ry="4" fill="#8a5a3c" />
+          <path d="M0 -56 Q-2 -64 0 -76" stroke="#5a9a4c" stroke-width="3" fill="none" stroke-linecap="round" />
+          <ellipse cx="-9" cy="-78" rx="9" ry="5" fill="#7cb46b" transform="rotate(-20 -9 -78)" />
+          <ellipse cx="9" cy="-78" rx="9" ry="5" fill="#8fc47c" transform="rotate(20 9 -78)" />
+        </svg>
+        <p>小蘋果準備中…</p>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
