@@ -1,0 +1,263 @@
+<style>
+  .tf { font-family: "PingFang TC","Noto Sans TC",sans-serif; }
+  .flow { display:flex; flex-direction:column; gap:14px; margin:18px 0 8px; }
+  .flow-row { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+  .flow-label { width:110px; font-size:13px; opacity:.7; }
+  .node { padding:8px 12px; border-radius:14px; font-size:13px; font-weight:700; background:#fde8cf; color:#5b3a29; }
+  .node.tut { background:#e07a4f; color:#fff; }
+  .node.end { background:#7fb7a4; color:#fff; }
+  .node.alt { background:#efe2d2; color:#8a6a58; font-weight:500; }
+  .arrow { opacity:.55; font-size:14px; }
+
+  .boards { display:flex; flex-wrap:wrap; gap:26px; margin-top:22px; }
+  .board { width:250px; display:flex; flex-direction:column; gap:8px; }
+  .board h4 { margin:0; font-size:15px; }
+  .board .learn { font-size:12.5px; line-height:1.55; opacity:.8; }
+  .board .learn b { color:#e07a4f; }
+
+  .ph { position:relative; width:250px; height:470px; border-radius:30px; overflow:hidden;
+        background:linear-gradient(#fff4e3,#fde8cf); color:#5b3a29; box-shadow:0 8px 24px rgba(0,0,0,.18); }
+  .bar { display:flex; justify-content:space-between; align-items:center; padding:12px 14px 0; font-size:11px; }
+  .dots { display:flex; gap:4px; }
+  .dots i { width:6px; height:6px; border-radius:50%; background:#e9c9a9; }
+  .dots i.on { background:#e07a4f; }
+  .skip { opacity:.7; }
+  .hd { padding:8px 16px 0; }
+  .hd small { font-size:10px; opacity:.7; }
+  .hd div { font-size:15px; font-weight:700; }
+  .warn { margin:6px 12px 0; padding:5px 8px; border-radius:10px; background:#fff1c9; font-size:10.5px; text-align:center; }
+  .scene { margin:8px 16px 0; height:150px; border-radius:16px; display:flex; align-items:flex-end; justify-content:center;
+           font-size:62px; padding-bottom:6px; position:relative; }
+  .scene.win { background:linear-gradient(#cfe8f7 0 78%, #c99a74 78% 86%, transparent 86%); }
+  .scene.yard { background:linear-gradient(#cfe8f7 0 55%, #a9d68f 55%); }
+  .scene.dead { background:#f3e6d8; filter:saturate(.4); }
+  .st { text-align:center; font-size:10.5px; margin-top:8px; }
+  .btn { margin:10px auto 0; width:160px; height:38px; border-radius:19px; display:flex; align-items:center; justify-content:center;
+         font-size:13px; font-weight:700; background:#e07a4f; color:#fff; box-shadow:0 4px 0 #b85a33; }
+  .btn.done { background:#f6d8bd; color:#b85a33; box-shadow:0 4px 0 #e9c2a2; }
+  .tabs { position:absolute; left:0; right:0; bottom:0; height:44px; display:flex; justify-content:space-around; align-items:center;
+          background:#fffaf2; border-top:1px solid #f0dcc6; font-size:9.5px; }
+  .tabs span { display:flex; flex-direction:column; align-items:center; opacity:.6; }
+  .tabs span.on { opacity:1; color:#e07a4f; font-weight:700; }
+
+  .spot { position:relative; z-index:3; box-shadow:0 0 0 999px rgba(45,28,18,.55); }
+  .bubble { position:absolute; left:12px; right:12px; z-index:4; background:#fff; border-radius:16px; padding:10px 12px;
+            font-size:11.5px; line-height:1.55; box-shadow:0 6px 18px rgba(0,0,0,.2); }
+  .bubble b { color:#e07a4f; }
+  .bubble .acts { display:flex; gap:6px; margin-top:8px; justify-content:flex-end; }
+  .bubble .a { padding:5px 10px; border-radius:12px; font-size:11px; font-weight:700; background:#e07a4f; color:#fff; }
+  .bubble .a.ff { background:#5b3a29; }
+  .bubble .a.ghost { background:#fde8cf; color:#5b3a29; }
+  .bubble .hint { margin-top:6px; font-size:10.5px; color:#e07a4f; font-weight:700; }
+  .card { position:absolute; inset:0; z-index:5; display:flex; align-items:center; justify-content:center; background:rgba(45,28,18,.45); }
+  .card > div { width:200px; background:linear-gradient(#fff4e3,#fde8cf); border-radius:20px; padding:16px; text-align:center; font-size:11.5px; line-height:1.55; }
+  .card .big { font-size:44px; }
+  .card .t { font-size:14px; font-weight:700; margin:4px 0; }
+  .card .a { display:block; margin-top:8px; padding:7px; border-radius:14px; background:#e07a4f; color:#fff; font-weight:700; }
+  .card .a.ghost { background:none; color:#8a6a58; font-weight:500; }
+  .tag { display:inline-block; padding:2px 7px; border-radius:8px; background:#fde8cf; font-size:10px; margin-left:4px; }
+</style>
+
+<div class="tf">
+<h2>示範模式 → 教學引導流程（草案）</h2>
+<p class="subtitle">用一棵「教學用的假樹」帶使用者實際操作一次：澆水、看它長大、移植、採收、忘記澆水的後果，再逛一圈其他分頁。全程大約 1 分鐘，隨時可以略過，教學裡做的事都不會影響真正的樹。</p>
+
+<h3 style="margin-top:22px">整體流程</h3>
+<div class="flow">
+  <div class="flow-row">
+    <span class="flow-label">第一次打開</span>
+    <span class="node">歡迎卡</span><span class="arrow">→ 看教學 →</span>
+    <span class="node tut">教學 1–9</span><span class="arrow">→</span>
+    <span class="node">設定最晚澆水時間</span><span class="arrow">→</span>
+    <span class="node end">種下我的第一顆種子</span>
+  </div>
+  <div class="flow-row">
+    <span class="flow-label"></span>
+    <span class="node alt">歡迎卡</span><span class="arrow">→ 直接開始 →</span>
+    <span class="node alt">設定最晚澆水時間</span>
+  </div>
+  <div class="flow-row">
+    <span class="flow-label">已經在種的人</span>
+    <span class="node">設定 → 重看教學</span><span class="arrow">→</span>
+    <span class="node tut">教學 1–9</span><span class="arrow">→</span>
+    <span class="node end">回到我的樹</span>
+  </div>
+  <div class="flow-row">
+    <span class="flow-label">iPhone</span>
+    <span class="node alt">加到主畫面引導</span><span class="arrow">→ 從主畫面打開 →</span>
+    <span class="node">歡迎卡</span><span class="arrow">（之後同上）</span>
+  </div>
+</div>
+
+<h3 style="margin-top:26px">分鏡</h3>
+<p class="subtitle" style="margin-top:2px">每一格是一個步驟。暗下來的地方是背景，亮著的是這一步要看或要按的東西。<span class="tag">⏩ 快轉</span> 是教學專用的按鈕，讓使用者不用等真的天數。</p>
+
+<div class="boards">
+
+  <!-- 0 welcome -->
+  <div class="board">
+    <h4>0．歡迎卡</h4>
+    <div class="ph">
+      <div class="bar"><span></span><span></span></div>
+      <div class="hd"><small>&nbsp;</small><div>&nbsp;</div></div>
+      <div class="scene win">🪴</div>
+      <div class="card"><div>
+        <div class="big">🍎</div>
+        <div class="t">歡迎來種蘋果！</div>
+        每天澆一次水，把一顆種子養成蘋果樹。先花 1 分鐘看看怎麼玩？
+        <span class="a">看教學（1 分鐘）</span>
+        <span class="a ghost">直接開始種</span>
+      </div></div>
+    </div>
+    <div class="learn">第一次打開才出現。選「直接開始種」就跳到設定最晚澆水時間。</div>
+  </div>
+
+  <!-- 1 home -->
+  <div class="board">
+    <h4>1．這是你的小蘋果</h4>
+    <div class="ph">
+      <div class="bar"><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="skip">略過教學</span></div>
+      <div class="hd"><small>早安 ☀️ 12 月 3 日 週四</small><div>教學用的小蘋果</div></div>
+      <div class="scene win spot">🌰</div>
+      <div class="st">第 0 天．種子．連續 0 天</div>
+      <div class="btn">💧 澆水簽到</div>
+      <div class="bubble" style="top:270px">一開始它是窗台陶盆裡的一顆<b>種子</b>。每天澆水，它就會慢慢長大。<div class="acts"><span class="a">下一步</span></div></div>
+      <div class="tabs"><span class="on">🏠<br>首頁</span><span>🌳<br>院子</span><span>📅<br>月曆</span><span>⚙️<br>設定</span></div>
+    </div>
+    <div class="learn">學到：主角是什麼、它在哪裡。</div>
+  </div>
+
+  <!-- 2 water -->
+  <div class="board">
+    <h4>2．換你澆水</h4>
+    <div class="ph">
+      <div class="bar"><span class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="skip">略過教學</span></div>
+      <div class="hd"><small>早安 ☀️ 12 月 3 日 週四</small><div>教學用的小蘋果</div></div>
+      <div class="scene win">🌰</div>
+      <div class="st">第 0 天．種子．連續 0 天</div>
+      <div class="btn spot">💧 澆水簽到</div>
+      <div class="bubble" style="top:120px">每天在<b>最晚澆水時間</b>之前按一次。按下的時間會被記下來，一天只能澆一次。<div class="hint">👇 按按看</div></div>
+      <div class="tabs"><span class="on">🏠<br>首頁</span><span>🌳<br>院子</span><span>📅<br>月曆</span><span>⚙️<br>設定</span></div>
+    </div>
+    <div class="learn">使用者<b>真的按</b>那顆按鈕才會往下走，看到澆水動畫、按鈕變成「已簽到 ✓」。</div>
+  </div>
+
+  <!-- 3 grow -->
+  <div class="board">
+    <h4>3．一天一天長大</h4>
+    <div class="ph">
+      <div class="bar"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="skip">略過教學</span></div>
+      <div class="hd"><small>早安 ☀️ 12 月 6 日 週日</small><div>教學用的小蘋果</div></div>
+      <div class="scene win spot">🌱</div>
+      <div class="st">第 3 天．發芽．連續 3 天</div>
+      <div class="btn done">今天 08:30 已簽到 ✓</div>
+      <div class="bubble" style="top:270px">澆滿 3 天就<b>發芽</b>了！看的是<b>累積</b>天數，中間漏一天也不會退回去。<div class="acts"><span class="a ff">⏩ 快轉到第 20 天</span></div></div>
+      <div class="tabs"><span class="on">🏠<br>首頁</span><span>🌳<br>院子</span><span>📅<br>月曆</span><span>⚙️<br>設定</span></div>
+    </div>
+    <div class="learn">步驟 2 結束後自動快轉 3 天，跳出「長成發芽了！」的小提示。</div>
+  </div>
+
+  <!-- 4 transplant -->
+  <div class="board">
+    <h4>4．移植到院子</h4>
+    <div class="ph">
+      <div class="bar"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span class="skip">略過教學</span></div>
+      <div class="hd"><small>早安 ☀️ 12 月 23 日 週三</small><div>教學用的小蘋果</div></div>
+      <div class="scene yard">🌳</div>
+      <div class="st">第 21 天．小樹．連續 21 天</div>
+      <div class="btn done">今天 08:30 已簽到 ✓</div>
+      <div class="card"><div>
+        <div class="big">🌳</div>
+        <div class="t">移植到院子了！</div>
+        第 21 天，小蘋果從窗台搬到院子。之後會開花、結果。
+        <span class="a">太好了</span>
+      </div></div>
+    </div>
+    <div class="learn">快轉到第 20 天後，提示「再澆一次就移植」，使用者按澆水，看到真的移植慶祝畫面。</div>
+  </div>
+
+  <!-- 5 harvest -->
+  <div class="board">
+    <h4>5．採收，留在院子</h4>
+    <div class="ph">
+      <div class="bar"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="skip">略過教學</span></div>
+      <div class="hd"><small>早安 ☀️ 1 月 31 日 週日</small><div>教學用的小蘋果</div></div>
+      <div class="scene yard spot">🍎🌳🧺</div>
+      <div class="st">第 60 天．採果</div>
+      <div class="btn done">今天 08:30 已簽到 ✓</div>
+      <div class="bubble" style="top:270px">第 60 天<b>採收</b>！這棵樹會一直留在院子裡，窗台再放一顆新種子，下一棵重新開始。採收後會提醒你<b>匯出備份</b>。<div class="acts"><span class="a">下一步</span></div></div>
+      <div class="tabs"><span class="on">🏠<br>首頁</span><span>🌳<br>院子</span><span>📅<br>月曆</span><span>⚙️<br>設定</span></div>
+    </div>
+    <div class="learn">一樣是「⏩ 快轉到第 59 天 → 使用者按澆水」，看到採收慶祝和備份提醒（教學裡按匯出不會真的下載）。</div>
+  </div>
+
+  <!-- 6 wilting -->
+  <div class="board">
+    <h4>6．忘記澆水會怎樣</h4>
+    <div class="ph">
+      <div class="bar"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="skip">略過教學</span></div>
+      <div class="warn spot">🥀 已經 3 天沒澆水了</div>
+      <div class="hd"><small>早安 ☀️ 2 月 10 日 週三</small><div>教學用的小蘋果 #2</div></div>
+      <div class="scene win" style="filter:sepia(.5)">🌿</div>
+      <div class="st">第 8 天．小苗．連續 0 天</div>
+      <div class="btn">💧 澆水簽到</div>
+      <div class="bubble" style="top:52px">連續 <b>3 天</b>沒澆會<b>枯萎</b>，葉子變黃下垂。只要澆一次就會恢復。<div class="acts"><span class="a ff">⏩ 再 2 天沒來</span></div></div>
+      <div class="tabs"><span class="on">🏠<br>首頁</span><span>🌳<br>院子</span><span>📅<br>月曆</span><span>⚙️<br>設定</span></div>
+    </div>
+    <div class="learn">換成第 2 棵、長到小苗，再快轉成 3 天沒澆。</div>
+  </div>
+
+  <!-- 7 dead -->
+  <div class="board">
+    <h4>7．枯死了要重來</h4>
+    <div class="ph">
+      <div class="bar"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="skip">略過教學</span></div>
+      <div class="hd"><small>早安 ☀️ 2 月 12 日 週五</small><div>教學用的小蘋果 #2</div></div>
+      <div class="scene dead">🪴</div>
+      <div class="st">小蘋果 #2 枯萎了…</div>
+      <div class="btn spot">重新種一顆種子</div>
+      <div class="bubble" style="top:120px">連續 <b>5 天</b>沒澆，樹就<b>枯死</b>了，只能從種子重來。放心，院子裡<b>已經採收的樹不會受影響</b>。<div class="hint">👇 按按看</div></div>
+      <div class="tabs"><span class="on">🏠<br>首頁</span><span>🌳<br>院子</span><span>📅<br>月曆</span><span>⚙️<br>設定</span></div>
+    </div>
+    <div class="learn">使用者按「重新種一顆種子」，看到窗台回到種子。</div>
+  </div>
+
+  <!-- 8 tabs -->
+  <div class="board">
+    <h4>8．院子、月曆、設定</h4>
+    <div class="ph">
+      <div class="bar"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="skip">略過教學</span></div>
+      <div class="hd"><small>&nbsp;</small><div>我的院子</div></div>
+      <div class="scene yard" style="font-size:40px">🌳🍎🌳</div>
+      <div class="st">已經採收 1 棵蘋果樹</div>
+      <div class="bubble" style="top:255px">
+        <b>🌳 院子</b>：採收過的樹都在這，點一棵看紀錄。<br>
+        <b>📅 月曆</b>：每天有沒有澆水、哪天枯萎，都會記下來。<br>
+        <b>⚙️ 設定</b>：改最晚澆水時間（隔天生效）、匯出備份。
+        <div class="acts"><span class="a">下一步</span></div>
+      </div>
+      <div class="tabs spot"><span>🏠<br>首頁</span><span class="on">🌳<br>院子</span><span>📅<br>月曆</span><span>⚙️<br>設定</span></div>
+    </div>
+    <div class="learn">自動依序切到院子、月曆、設定，每一頁停一下、亮起對應的分頁。</div>
+  </div>
+
+  <!-- 9 done -->
+  <div class="board">
+    <h4>9．輪到你了</h4>
+    <div class="ph">
+      <div class="bar"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span></span></div>
+      <div class="hd"><small>&nbsp;</small><div>&nbsp;</div></div>
+      <div class="scene win">🌰</div>
+      <div class="card"><div>
+        <div class="big">🎉</div>
+        <div class="t">教學結束！</div>
+        剛剛那棵是教學用的，現在種下你自己的第一顆種子吧。
+        <span class="a">設定最晚澆水時間</span>
+        <span class="a ghost">再看一次</span>
+      </div></div>
+    </div>
+    <div class="learn">新使用者接到「設定最晚澆水時間」；從設定頁重看的人，按鈕改成「回到我的樹」。</div>
+  </div>
+
+</div>
+</div>
