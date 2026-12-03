@@ -34,6 +34,8 @@ function applyPrep(sandbox: Sandbox, prep: Prep): Sandbox {
 
 const noop = () => {};
 
+const REPLAY_FINISH_TEXT = '剛剛那棵是教學用的，你自己的樹都還好好的。';
+
 /** Runs the real app on an in-memory tutorial tree, with the tour laid over it. */
 export function Tutorial({ returnTo, onDone }: TutorialProps) {
   const repo = useMemo(() => createLocalStorageRepo(new MemoryStorage()), []);
@@ -92,7 +94,7 @@ export function Tutorial({ returnTo, onDone }: TutorialProps) {
     <>
       <p className="tour-card-emoji">🎉</p>
       <h2 className="tour-card-title">教學結束！</h2>
-      <p className="tour-card-text">{step.text}</p>
+      <p className="tour-card-text">{returnTo === 'setup' ? step.text : REPLAY_FINISH_TEXT}</p>
       <button type="button" className="check-button check-button--primary" onClick={onDone}>
         {returnTo === 'setup' ? '設定最晚澆水時間' : '回到我的樹'}
       </button>
@@ -125,6 +127,7 @@ export function Tutorial({ returnTo, onDone }: TutorialProps) {
         onSkip={onDone}
         card={isFinish ? finishCard : undefined}
         isHidden={tour.phase === 'celebrating'}
+        layoutKey={appKey}
       />
     </>
   );

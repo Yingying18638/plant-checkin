@@ -119,7 +119,7 @@ export const STEPS: Step[] = [
     id: 'tourYard',
     tab: 'yard',
     target: 'yard-strip',
-    text: '這是院子。第一棵就是你剛剛採收的那棵，採收過的樹都會收在這裡，點一棵可以看它的紀錄。',
+    text: '這是院子。第一棵就是你剛剛採收的那棵，採收過的樹都會收在這裡。',
     advanceOn: 'next',
     celebrates: false,
   },

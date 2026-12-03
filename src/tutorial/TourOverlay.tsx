@@ -1,5 +1,6 @@
-import { type ReactNode, useLayoutEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
+import { nextFocusIndex } from './focusOrder';
 import { placeBubble, type Rect } from './placement';
 
 type TourOverlayProps = {
@@ -15,6 +16,8 @@ type TourOverlayProps = {
   card?: ReactNode;
   /** Hide the mask and bubble but keep the progress bar, e.g. while a celebration is open. */
   isHidden?: boolean;
+  /** Changes when the app underneath remounts, so the target is found and scrolled to again at once. */
+  layoutKey?: number;
 };
 
 const HOLE_PADDING = 6;
@@ -28,12 +31,21 @@ function isSameRect(a: Rect | null, b: Rect | null) {
 }
 
 /** Tracks where the target sits on screen; the app may re-render or scroll under the tour. */
-function useTargetRect(target: string | null): Rect | null {
+function useTargetRect(target: string | null, layoutKey: number): Rect | null {
   const [rect, setRect] = useState<Rect | null>(null);
 
   useLayoutEffect(() => {
+    let scrolledElement: Element | null = null;
+
     const handleMeasure = () => {
       const element = target ? document.querySelector(`[data-tour="${target}"]`) : null;
+
+      // a remounted app brings a new node scrolled back to the top, so bring each new node into view
+      if (element && element !== scrolledElement) {
+        element.scrollIntoView({ block: 'center' });
+        scrolledElement = element;
+      }
+
       const box = element?.getBoundingClientRect();
       const next = box
         ? {
@@ -47,7 +59,6 @@ function useTargetRect(target: string | null): Rect | null {
       setRect((previous) => (isSameRect(previous, next) ? previous : next));
     };
 
-    document.querySelector(`[data-tour="${target}"]`)?.scrollIntoView({ block: 'nearest' });
     handleMeasure();
 
     const timer = window.setInterval(handleMeasure, REMEASURE_INTERVAL_MS);
@@ -59,7 +70,7 @@ function useTargetRect(target: string | null): Rect | null {
       window.removeEventListener('resize', handleMeasure);
       window.removeEventListener('scroll', handleMeasure, true);
     };
-  }, [target]);
+  }, [target, layoutKey]);
 
   return rect;
 }
@@ -84,8 +95,54 @@ function Masks({ hole }: { hole: Rect | null }) {
 }
 
 /** Dims the app except one lit element, which stays tappable; everything else is blocked. */
-export function TourOverlay({ target, text, hint, stepNumber, stepCount, nextLabel, onNext, onSkip, card, isHidden = false }: TourOverlayProps) {
-  const rect = useTargetRect(isHidden ? null : target);
+const FOCUSABLE_SELECTOR = 'button:not(:disabled), a[href], input:not(:disabled), [tabindex]:not([tabindex="-1"])';
+
+/**
+ * Keeps keyboard focus on the lit target and the tour's own buttons; masks only
+ * stop the pointer, so without this Tab would reach the dimmed app.
+ */
+function useFocusTrap(overlayRef: React.RefObject<HTMLDivElement | null>, target: string | null, isHidden: boolean, focusKey: unknown) {
+  useEffect(() => {
+    if (isHidden) {
+      return;
+    }
+
+    const getAllowed = () => {
+      const targetElement = target ? document.querySelector(`[data-tour="${target}"]`) : null;
+      const tourControls = [...(overlayRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR) ?? [])];
+
+      return targetElement instanceof HTMLElement && targetElement.matches(FOCUSABLE_SELECTOR)
+        ? [targetElement, ...tourControls]
+        : tourControls;
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab') {
+        return;
+      }
+
+      const allowed = getAllowed();
+
+      if (allowed.length === 0) {
+        return;
+      }
+
+      event.preventDefault();
+      allowed[nextFocusIndex(allowed.indexOf(document.activeElement as HTMLElement), allowed.length, event.shiftKey)].focus();
+    };
+
+    getAllowed()[0]?.focus({ preventScroll: true });
+    document.addEventListener('keydown', handleKeyDown, true);
+
+    return () => document.removeEventListener('keydown', handleKeyDown, true);
+  }, [overlayRef, target, isHidden, focusKey]);
+}
+
+export function TourOverlay({ target, text, hint, stepNumber, stepCount, nextLabel, onNext, onSkip, card, isHidden = false, layoutKey = 0 }: TourOverlayProps) {
+  const rect = useTargetRect(isHidden ? null : target, layoutKey);
+
+  const overlayRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(overlayRef, target, isHidden, `${text}-${layoutKey}`);
 
   const bubbleRef = useRef<HTMLDivElement>(null);
   const [bubbleHeight, setBubbleHeight] = useState(DEFAULT_BUBBLE_HEIGHT);
@@ -103,7 +160,7 @@ export function TourOverlay({ target, text, hint, stepNumber, stepCount, nextLab
   const bubbleTop = rect ? placeBubble(rect, viewport, bubbleHeight).top : (viewport.height - bubbleHeight) / 2;
 
   return (
-    <div className="tour" role="dialog" aria-modal="true" aria-label="教學">
+    <div ref={overlayRef} className="tour" role="dialog" aria-modal="true" aria-label="教學">
       <div className="tour-bar">
         <span className="tour-dots" aria-label={`第 ${stepNumber} 步，共 ${stepCount} 步`}>
           {Array.from({ length: stepCount }, (_, index) => (
