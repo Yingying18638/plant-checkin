@@ -896,3 +896,133 @@ button {
   width: 150px;
   height: 170px;
 }
+
+/* tutorial */
+
+.tour-mask {
+  position: fixed;
+  z-index: 40;
+  background: rgba(45, 28, 18, 0.55);
+}
+
+.tour-ring {
+  position: fixed;
+  z-index: 41;
+  border-radius: 18px;
+  box-shadow: 0 0 0 3px rgba(255, 244, 227, 0.9);
+  pointer-events: none;
+}
+
+.tour-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+}
+
+.tour-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.tour-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 244, 227, 0.45);
+}
+
+.tour-dot--on {
+  background: var(--primary);
+}
+
+.tour-skip {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 14px;
+  background: rgba(255, 250, 242, 0.92);
+  font-size: 13px;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.tour-bubble {
+  position: fixed;
+  left: 50%;
+  z-index: 42;
+  width: calc(100% - 32px);
+  max-width: 420px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  transform: translateX(-50%);
+}
+
+.tour-bubble-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.tour-bubble-hint {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.tour-bubble-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.tour-next {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 16px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tour-card {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 42;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(100% - 48px);
+  max-width: 340px;
+  padding: 28px 24px 22px;
+  border-radius: 28px;
+  background: linear-gradient(var(--bg-top), var(--bg-bottom));
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.tour-card-emoji {
+  margin: 0;
+  font-size: 48px;
+}
+
+.tour-card-title {
+  margin: 8px 0 0;
+  font-size: 21px;
+}
+
+.tour-card-text {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
