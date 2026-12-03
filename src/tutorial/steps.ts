@@ -23,7 +23,7 @@ export type Step = {
   /** The `data-tour` element to light up; null shows a centred card. */
   target: string | null;
   text: string;
-  /** Shown on the next line in accent colour when the user must tap the lit element. */
+  /** Shown on the next line in accent colour when the user must tap the lit element; the overlay adds the arrow. */
   hint?: string;
   advanceOn: 'next' | 'checkIn' | 'replant';
   /** The check-in opens a celebration the user closes before the step moves on. */
@@ -31,6 +31,8 @@ export type Step = {
   /** A second note shown once the celebration has closed. */
   after?: { target: string; text: string };
   prep?: Prep[];
+  /** Show a "長成…了！" note when the prep grew the tree into a new stage. */
+  announcesStage?: boolean;
   nextLabel?: string;
 };
 
@@ -38,7 +40,7 @@ export type TourState = { index: number; phase: 'main' | 'celebrating' | 'after'
 
 export type TourInput = { type: 'next' } | AppEvent;
 
-const TAP_HINT = '👇 按按看';
+const TAP_HINT = '按按看';
 
 export const STEPS: Step[] = [
   {
@@ -66,6 +68,7 @@ export const STEPS: Step[] = [
     advanceOn: 'next',
     celebrates: false,
     prep: [{ kind: 'water', days: 3, stopBeforeNextWatering: false }],
+    announcesStage: true,
     nextLabel: '⏩ 快轉到第 20 天',
   },
   {
@@ -173,4 +176,12 @@ export function advanceTour(state: TourState, input: TourInput): TourState {
     case 'replanted':
       return state.phase === 'main' && step.advanceOn === 'replant' ? nextStep : state;
   }
+}
+
+/**
+ * A check-in that opens no celebration moves on only after the watering
+ * animation, so the user sees their own tap land before the next step.
+ */
+export function shouldWaitForWatering(step: Step, input: TourInput): boolean {
+  return input.type === 'checkedIn' && !step.celebrates;
 }

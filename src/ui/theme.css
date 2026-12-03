@@ -419,7 +419,8 @@ button {
   position: fixed;
   top: calc(16px + env(safe-area-inset-top));
   left: 50%;
-  z-index: 10;
+  /* above the tutorial's masks and progress bar, so its notes are never dimmed */
+  z-index: 50;
   padding: 12px 22px;
   border-radius: 22px;
   background: var(--surface);

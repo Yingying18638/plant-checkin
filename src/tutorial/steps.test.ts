@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { advanceTour, STEPS, type StepId, type TourState } from './steps';
+import { advanceTour, shouldWaitForWatering, STEPS, type StepId, type TourState } from './steps';
 
 function at(id: StepId, phase: TourState['phase'] = 'main'): TourState {
   return { index: STEPS.findIndex((step) => step.id === id), phase };
@@ -58,5 +58,18 @@ describe('advanceTour', () => {
 
   it('stays on the last step', () => {
     expect(advanceTour(at('finish'), { type: 'next' })).toEqual(at('finish'));
+  });
+});
+
+describe('shouldWaitForWatering', () => {
+  const step = (id: StepId) => STEPS.find((each) => each.id === id)!;
+
+  it('holds a plain check-in until the watering animation has played', () => {
+    expect(shouldWaitForWatering(step('water'), { type: 'checkedIn', events: [] })).toBe(true);
+  });
+
+  it('moves at once when a celebration opens or for any other event', () => {
+    expect(shouldWaitForWatering(step('transplant'), { type: 'checkedIn', events: [{ type: 'transplant' }] })).toBe(false);
+    expect(shouldWaitForWatering(step('dead'), { type: 'replanted' })).toBe(false);
   });
 });

@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { nextFocusIndex } from './focusOrder';
-import { placeBubble, type Rect } from './placement';
+import { hintArrow, placeBubble, type Rect } from './placement';
 
 type TourOverlayProps = {
   /** The `data-tour` element to light up; null dims everything and centres `card`. */
@@ -157,7 +157,8 @@ export function TourOverlay({ target, text, hint, stepNumber, stepCount, nextLab
   }, [text, hint, nextLabel, isHidden]);
 
   const viewport = { width: window.innerWidth, height: window.innerHeight };
-  const bubbleTop = rect ? placeBubble(rect, viewport, bubbleHeight).top : (viewport.height - bubbleHeight) / 2;
+  const placement = rect ? placeBubble(rect, viewport, bubbleHeight) : null;
+  const bubbleTop = placement?.top ?? (viewport.height - bubbleHeight) / 2;
 
   return (
     <div ref={overlayRef} className="tour" role="dialog" aria-modal="true" aria-label="教學">
@@ -180,7 +181,11 @@ export function TourOverlay({ target, text, hint, stepNumber, stepCount, nextLab
           ) : (
             <div ref={bubbleRef} className="tour-bubble" style={{ top: bubbleTop }}>
               <p className="tour-bubble-text">{text}</p>
-              {hint && <p className="tour-bubble-hint">{hint}</p>}
+              {hint && (
+                <p className="tour-bubble-hint">
+                  {hintArrow(placement?.side ?? 'below')} {hint}
+                </p>
+              )}
               {onNext && (
                 <div className="tour-bubble-actions">
                   <button type="button" className="tour-next" onClick={onNext}>

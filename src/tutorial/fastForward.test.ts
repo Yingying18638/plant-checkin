@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { buttonState, performCheckIn } from '../domain/checkIn';
 import { cumulativeDays, currentTree, healthFor, missedStreak, settleTrees } from '../domain/treeHealth';
 import { local } from '../test/time';
-import { type Sandbox, skipUntilMissed, startSandbox, waterUntil } from './fastForward';
+import { type Sandbox, skipUntilMissed, stageUpLabel, startSandbox, waterUntil } from './fastForward';
 
 function waterNow(sandbox: Sandbox) {
   const { data, events } = performCheckIn(sandbox.data, sandbox.now);
@@ -66,5 +66,18 @@ describe('a whole tutorial run', () => {
     const dead = skipUntilMissed(wilting, 5);
 
     expect(currentTree(settleTrees(dead.data, dead.now)).status).toBe('dead');
+  });
+});
+
+describe('stageUpLabel', () => {
+  const watered = waterNow(startSandbox(local('2026-12-02 15:00:00'))).sandbox;
+
+  it('names the stage a fast-forward grew the tree into', () => {
+    expect(stageUpLabel(watered.data, waterUntil(watered, 3, { stopBeforeNextWatering: false }).data)).toBe('發芽');
+  });
+
+  it('says nothing when the stage did not change', () => {
+    expect(stageUpLabel(watered.data, waterUntil(watered, 2, { stopBeforeNextWatering: false }).data)).toBeNull();
+    expect(stageUpLabel(watered.data, skipUntilMissed(watered, 3).data)).toBeNull();
   });
 });

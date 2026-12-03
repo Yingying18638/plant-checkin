@@ -27,3 +27,13 @@ export function placeBubble(
 
   return { top: viewport.height - BOTTOM_MARGIN - bubbleHeight, side: 'below' };
 }
+
+const HINT_ARROW_MAP: Record<'below' | 'above', string> = {
+  below: '👆',
+  above: '👇',
+};
+
+/** The tap hint points from the bubble towards the lit target. */
+export function hintArrow(side: 'below' | 'above'): string {
+  return HINT_ARROW_MAP[side];
+}

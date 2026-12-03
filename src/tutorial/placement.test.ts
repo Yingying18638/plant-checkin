@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { placeBubble } from './placement';
+import { hintArrow, placeBubble } from './placement';
 
 const viewport = { width: 375, height: 812 };
 
@@ -16,5 +16,12 @@ describe('placeBubble', () => {
   it('keeps the bubble on screen when the target fills it, clear of the progress bar', () => {
     expect(placeBubble({ top: 60, left: 0, width: 375, height: 700 }, viewport, 120)).toEqual({ top: 676, side: 'below' });
     expect(placeBubble({ top: 150, left: 0, width: 375, height: 600 }, viewport, 120)).toEqual({ top: 676, side: 'below' });
+  });
+});
+
+describe('hintArrow', () => {
+  it('points up at a target above the bubble and down at one below it', () => {
+    expect(hintArrow('below')).toBe('👆');
+    expect(hintArrow('above')).toBe('👇');
   });
 });

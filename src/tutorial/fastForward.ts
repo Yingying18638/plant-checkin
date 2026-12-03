@@ -2,6 +2,7 @@ import { parseISO, set } from 'date-fns';
 
 import { createInitialData, performCheckIn } from '../domain/checkIn';
 import { addDays, dayStart, toDayKey } from '../domain/dates';
+import { stageForDays } from '../domain/growth';
 import { cumulativeDays, currentTree } from '../domain/treeHealth';
 import type { AppData, DayKey } from '../domain/types';
 
@@ -58,4 +59,18 @@ export function skipUntilMissed(sandbox: Sandbox, missed: number): Sandbox {
   const lastDay = lastCheckInDay(sandbox.data) ?? toDayKey(sandbox.now);
 
   return { data: sandbox.data, now: at(addDays(lastDay, missed + 1), MORNING_TIME) };
+}
+
+function currentStageLabel(data: AppData): { treeId: string; label: string } {
+  const tree = currentTree(data);
+
+  return { treeId: tree.id, label: stageForDays(cumulativeDays(data, tree.id)).label };
+}
+
+/** The stage a fast-forward grew the same tree into, for the "長成…了！" note; null if it did not grow. */
+export function stageUpLabel(before: AppData, after: AppData): string | null {
+  const previous = currentStageLabel(before);
+  const next = currentStageLabel(after);
+
+  return previous.treeId === next.treeId && previous.label !== next.label ? next.label : null;
 }

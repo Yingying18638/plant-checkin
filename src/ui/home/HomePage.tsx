@@ -9,6 +9,7 @@ import { Celebration } from './Celebration';
 import { DeadPanel } from './DeadPanel';
 import { HomeLayout } from './HomeLayout';
 import { celebrationFor, type HomeScene, homeView } from './homeView';
+import { WATERING_DURATION_MS } from './watering';
 
 type HomePageProps = {
   data: AppData;
@@ -17,8 +18,6 @@ type HomePageProps = {
   actions: AppActions;
   onExportBackup(): void;
 };
-
-const WATERING_DURATION_MS = 1200;
 
 const WATER_DROP_COUNT = 5;
 

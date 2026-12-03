@@ -5,8 +5,10 @@ import type { DeviceEnv } from '../platform/installGuide';
 import type { AppEvent } from '../state/useAppData';
 import { MemoryStorage } from '../storage/MemoryStorage';
 import { createLocalStorageRepo } from '../storage/repo';
-import { type Sandbox, skipUntilMissed, startSandbox, waterUntil } from './fastForward';
-import { advanceTour, type Prep, STEPS, type TourState } from './steps';
+import { WATERING_DURATION_MS } from '../ui/home/watering';
+import { Toast } from '../ui/Toast';
+import { type Sandbox, skipUntilMissed, stageUpLabel, startSandbox, waterUntil } from './fastForward';
+import { advanceTour, type Prep, shouldWaitForWatering, STEPS, type TourState } from './steps';
 import { TourOverlay } from './TourOverlay';
 
 type TutorialProps = {
@@ -49,6 +51,7 @@ export function Tutorial({ returnTo, onDone }: TutorialProps) {
   });
   const [tour, setTour] = useState<TourState>(FIRST_STEP);
   const [appKey, setAppKey] = useState(0);
+  const [stageNote, setStageNote] = useState<string>();
 
   const step = STEPS[tour.index];
   const clock = useCallback(() => now, [now]);
@@ -69,13 +72,36 @@ export function Tutorial({ returnTo, onDone }: TutorialProps) {
     }
 
     const moved = step.prep.reduce(applyPrep, { data: load.data, now: nowRef.current });
+    const grownInto = step.announcesStage ? stageUpLabel(load.data, moved.data) : null;
 
     repo.save(moved.data);
     setNow(moved.now);
     setAppKey((key) => key + 1);
+
+    if (grownInto) {
+      setStageNote(`🌱 長成${grownInto}了！`);
+    }
   }, [step, repo]);
 
-  const handleEvent = useCallback((event: AppEvent) => setTour((state) => advanceTour(state, event)), []);
+  const stepRef = useRef(step);
+
+  // the event handler below reads the step it was sent from
+  useLayoutEffect(() => {
+    stepRef.current = step;
+  }, [step]);
+
+  const handleEvent = useCallback((event: AppEvent) => {
+    const advance = () => setTour((state) => advanceTour(state, event));
+
+    if (shouldWaitForWatering(stepRef.current, event)) {
+      window.setTimeout(advance, WATERING_DURATION_MS);
+      return;
+    }
+
+    advance();
+  }, []);
+
+  const handleStageNoteClose = useCallback(() => setStageNote(undefined), []);
   const handleNext = useCallback(() => setTour((state) => advanceTour(state, { type: 'next' })), []);
 
   const handleRestart = () => {
@@ -129,6 +155,7 @@ export function Tutorial({ returnTo, onDone }: TutorialProps) {
         isHidden={tour.phase === 'celebrating'}
         layoutKey={appKey}
       />
+      {stageNote && <Toast message={stageNote} onClose={handleStageNoteClose} />}
     </>
   );
 }
