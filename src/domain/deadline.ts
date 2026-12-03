@@ -9,11 +9,15 @@ export function isValidTime(time: string): boolean {
   return TIME_PATTERN.test(time);
 }
 
+/**
+ * A day before the first entry still gets the earliest deadline: after travelling
+ * west, the planting moment can land on the local day before setup.
+ */
 export function deadlineTimeFor(changes: DeadlineChange[], day: DayKey): string {
-  const effective = changes.filter((change) => change.effectiveFrom <= day).at(-1);
+  const effective = changes.filter((change) => change.effectiveFrom <= day).at(-1) ?? changes[0];
 
   if (!effective) {
-    throw new Error(`No watering deadline is set for ${day}`);
+    throw new Error('No watering deadline is set');
   }
 
   return effective.time;

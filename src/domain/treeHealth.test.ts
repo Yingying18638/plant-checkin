@@ -29,6 +29,12 @@ describe('missedStreak', () => {
 });
 
 describe('firstCountedDay', () => {
+  it('works when the planting day falls before the first deadline entry, as after travelling west', () => {
+    const data = makeData({ plantedAt: '2026-11-30 23:30:00', deadlineFrom: '2026-12-01' });
+
+    expect(firstCountedDay(data, currentTree(data))).toBe('2026-12-01');
+  });
+
   it('skips a planting day that already has a check-in from the previous tree', () => {
     const data = makeData({ plantedAt: '2026-12-01 09:00:00', checkIns: ['2026-12-01 09:00:00'] });
     data.checkIns[0].treeId = 'old';

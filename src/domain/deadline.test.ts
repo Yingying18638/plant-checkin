@@ -21,8 +21,12 @@ describe('deadlineEnd', () => {
 });
 
 describe('deadlineTimeFor', () => {
-  it('throws for a day before any deadline was set', () => {
-    expect(() => deadlineTimeFor(changes, '2026-11-30')).toThrow();
+  it('uses the earliest deadline for a day before it took effect, as after travelling west', () => {
+    expect(deadlineTimeFor(changes, '2026-11-30')).toBe('10:00');
+  });
+
+  it('throws only when no deadline exists at all', () => {
+    expect(() => deadlineTimeFor([], '2026-12-01')).toThrow();
   });
 });
 
